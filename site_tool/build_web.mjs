@@ -18,7 +18,7 @@ const DISC='이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 
 
 const cats=d.unit.filter(u=>PAGES[u.id]&&COL[u.id]).map(u=>{const c=catOf(u.id),p=PAGES[u.id];
   const items=u.items.filter(i=>metric(c,i)!=null).sort((a,b)=>metric(c,a)-metric(c,b)||a.price-b.price);
-  return {...u,c,p,items,url:BASE+p.slug+'/'};}).filter(u=>u.items.length>=(COL[u.id]?1:9)).sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+  return {...u,c,p,items,url:BASE+p.slug+'/'};}).filter(u=>u.items.length>=(/^(bap|ramen|hotpack|tuna|laver)$/.test(u.id)?3:1)).sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const tone=u=>`--c:${COL[u.id]}${LIGHT.has(u.id)?';--on:#fff':''}`;
 const img=(u,w)=>`${BASE}img/${u.id}${w?'-wide':''}.webp`;
 const word=u=>u.p.one.replace('1','');
