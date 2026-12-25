@@ -19,7 +19,7 @@
   var won=function(n){ return (n<100&&Math.round(n*10)%10?n.toFixed(1):Math.round(n).toLocaleString('ko-KR'))+'원'; };
   var num=function(v){ v=String(v).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,\s원]/g,''); return /^\d+(\.\d+)?$/.test(v)?+v:NaN; };
   var store={get:function(k){try{return JSON.parse(localStorage.getItem('gd:'+k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem('gd:'+k,JSON.stringify(v))}catch(e){}}};
-  function ask(){ var c=cur(); $('label[for=n]').textContent=c.countAsk; $('#nu').textContent=c.word+'에'; N.placeholder=c.ph; sf.hidden=!c.sizeAsk; if(c.sizeAsk){ $('label[for=s]').textContent=c.one+(/m|l/.test(c.of)?'은':'에'); S.setAttribute('aria-label',c.sizeAsk); $('#su').textContent=c.of; S.placeholder=c.sizePh; } }
+  function ask(){ var c=cur(); $('label[for=n]').textContent=c.countAsk; $('#nu').textContent=c.word+'에'; N.placeholder=c.ph; sf.hidden=!c.sizeAsk; if(c.sizeAsk){ $('label[for=s]').textContent=c.one+(c.of==='g'&&/개$/.test(c.one)?'는':/m|l|g/.test(c.of)?'은':'에'); S.setAttribute('aria-label',c.sizeAsk); $('#su').textContent=c.of; S.placeholder=c.sizePh; } }
   function fill(v){ P.value=v&&v.p||''; N.value=v&&v.n||''; S.value=v&&v.s||''; }
   function el(t,x,k){ var e=document.createElement(t); if(x) e.textContent=x; if(k) e.className=k; return e; }
 
