@@ -77,6 +77,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .unit b{display:block;color:var(--ink);font-size:2rem;font-weight:850;letter-spacing:-.035em;line-height:1.15;font-variant-numeric:tabular-nums}
 .unit span{display:block}
 .list li:first-child .unit b{color:var(--red)}
+.list.plain li:first-child .unit b{color:var(--ink)}
 .none{padding:32px 0}
 
 /* 계산기: 말하듯이 빈칸 채우기 */
@@ -125,6 +126,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .strip span{position:absolute;left:12px;top:9px;font-weight:700;font-size:.95rem}
 .strip a:focus-visible{outline:4px solid var(--ink);outline-offset:-6px;z-index:1}
 
+main>section.wrap.first{margin-top:12px}
+.go2{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px}
+.go2 a{display:flex;align-items:center;min-height:60px;border-top:2px solid var(--ink);font-size:1.12rem;font-weight:700;letter-spacing:-.03em;text-decoration:none}
+.go2 a:hover{text-decoration:underline}
+.find iframe{display:block;width:100%;max-width:720px;border:0;margin-top:18px}
 .doc{max-width:720px;padding-top:32px}.doc h1{font-size:clamp(2.1rem,7vw,3.4rem);letter-spacing:-.06em}.doc h2{font-size:1.25rem;margin:36px 0 6px}
 footer{margin-top:88px;border-top:1px solid var(--line);padding:32px 0 48px;color:var(--sub);font-size:.92rem}
 footer nav{display:flex;flex-wrap:wrap;gap:0 24px}footer a{min-height:48px;display:inline-flex;align-items:center;color:var(--ink)}
@@ -132,8 +138,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 24px}footer a{min-height:48px;displ
 @media (max-width:960px){.wall{grid-template-columns:repeat(3,1fr)}.calc .in{grid-template-columns:1fr;gap:28px}.strip{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
 @media (max-width:640px){
   .wrap{padding-left:20px;padding-right:20px}
-  section,main>section.wrap,.more,footer{margin-top:64px}
+  section,main>section.wrap,.more,footer{margin-top:64px}main>section.wrap.first{margin-top:8px}
   .intro{padding-top:20px;padding-bottom:28px}
+  .bar{flex-wrap:wrap;gap:0;padding-top:4px}header nav{width:100%;margin:0 0 0 -10px}
+  .go2{grid-template-columns:1fr 1fr;gap:0 16px}.go2 a{font-size:1rem}
   .wall{grid-template-columns:1fr 1fr}
   .wall li:first-child{grid-column:1/-1}.wall li:first-child a{aspect-ratio:4/3}.wall li:first-child .p{font-size:3.3rem}.wall li:first-child .t{left:20px;top:18px}
   .wall li:first-child img{object-position:71% 50%}
