@@ -1,0 +1,31 @@
+name: 개당얼마 페이지 만들기
+on:
+  schedule:
+    - cron: '47 * * * *'   # 가격 자료 갱신(매시 17분) 뒤
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gaedang-web
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 가격 자료 받기
+        run: curl -fsSL --retry 3 https://raw.githubusercontent.com/dndncalc/gaedang-data/main/deals.json -o /tmp/deals.json
+      - name: 페이지 만들기
+        run: |
+          node site_tool/build_web.mjs /tmp/deals.json docs.new
+          test "$(find docs.new -name index.html | wc -l)" -ge 15
+          rm -rf docs && mv docs.new docs && touch docs/.nojekyll
+      - name: 바뀐 페이지 저장
+        run: |
+          git config user.name "gaedang-bot"
+          git config user.email "gaedang-bot@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || (git commit -m "가격 갱신 $(date -u +%Y-%m-%dT%H:%MZ)" && git push)
